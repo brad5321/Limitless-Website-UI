@@ -6,3 +6,14 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Scratch / draft / temp files
+tmp_*.tsx
+tmp_*.ts
+tsc_output.txt
+*-draft.md
+diagrams/
+public/assets/
+public/swatches/
+*.code-workspace
+src/App.tsx.backup
