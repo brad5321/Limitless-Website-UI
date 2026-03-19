@@ -1233,7 +1233,7 @@ const AutomationSection = () => {
   }, [selectedDepartment]);
 
   return (
-    <section className="relative z-30 bg-[#050505] py-24 px-8 overflow-hidden">
+    <section className="relative z-30 bg-[#080c14] py-24 px-8 overflow-hidden">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
         {/* Left Content */}
@@ -1362,7 +1362,7 @@ const AutomationSection = () => {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0 }}
                             >
-                              {industries[selectedIndustry as keyof typeof industries].steps[i]}
+                              {departments[selectedDepartment as keyof typeof departments].steps[i]}
                             </motion.span>
                           )}
                         </AnimatePresence>
@@ -1442,187 +1442,127 @@ const AutomationSection = () => {
 
 const MobileAppSection = () => {
   const [activeMode, setActiveMode] = useState<'lead' | 'internal' | 'dashboard'>('lead');
-  const [selectedRoofColor, setSelectedRoofColor] = useState(0);
-
-  const roofOptions = [
-    { name: 'Harbor Blue', color: '#3b526b', colorAlt: '#2a3d52', colorLight: '#4e6680', image: 'https://image2url.com/r2/default/images/1772636129988-0f8acdee-fb61-4210-8055-3ec414cf1107.blob', swatch: '/swatches/Blue.png' },
-    { name: 'Onyx Black', color: '#1a1a1a', colorAlt: '#0f0f0f', colorLight: '#2a2a2a', image: 'https://image2url.com/r2/default/images/1772636123279-732372ad-f956-4e46-86d5-277be74491a2.blob', swatch: '/swatches/Black.png' },
-    { name: 'Estate Grey', color: '#7a8290', colorAlt: '#636a76', colorLight: '#949baa', image: 'https://image2url.com/r2/default/images/1772636857368-ba160338-c148-4870-83c6-e8f8c4094b82.blob', swatch: '/swatches/Grey.png' },
-    { name: 'Teak Brown', color: '#5d4b3e', colorAlt: '#453528', colorLight: '#756052', image: 'https://image2url.com/r2/default/images/1772636154747-5834e8fb-ebe8-42ba-b6fb-823d2b04eee7.blob', swatch: '/swatches/Brown.png' }
-  ];
 
   const modes = {
     lead: {
-      title: "Lead Magnet Apps",
-      desc: "Turn visitors into leads with custom calculators, design tools, and quote generators.",
-      color: "from-green-400 to-emerald-600",
-      icon: Magnet,
+      title: "Trade-In Estimator",
+      desc: "Customers enter their vehicle info and get an instant trade-in estimate — driving showroom traffic with real data.",
+      color: "from-[#00aaff] to-[#00d4ff]",
+      icon: Car,
       screen: (
         <div className="h-full flex flex-col bg-[#0a0a0a]">
           {/* Header */}
           <div className="p-4 border-b border-white/5 flex justify-between items-center bg-[#0a0a0a]/80 backdrop-blur-md sticky top-0 z-20">
-            <div className="font-bold text-white">RoofVisualizer™</div>
-            <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-              <Home className="w-4 h-4 text-green-400" />
+            <div className="font-bold text-white text-sm">TradeValue Pro</div>
+            <div className="w-8 h-8 rounded-full bg-[#00aaff]/20 flex items-center justify-center">
+              <Car className="w-4 h-4 text-[#00aaff]" />
             </div>
           </div>
 
-          {/* Main Visualizer Area */}
-          <div className="relative h-64 bg-gray-800 overflow-hidden group">
-            <img
-              src={roofOptions[selectedRoofColor].image}
-              onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80";
-              }}
-              alt="House with visible roof"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            {/* Overlay UI */}
-            <div className="absolute top-4 right-4 bg-[#1a1a1a]/90 backdrop-blur-md rounded-full px-3 py-1.5 border border-white/10 flex items-center gap-2 shadow-2xl">
-              <Pencil className="w-3 h-3 text-green-400" />
-              <span className="text-[10px] font-bold text-white tracking-wide">
-                4,375 sq-ft
-              </span>
-            </div>
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-              <div className="text-xs text-gray-300 mb-1">Selected Style</div>
-              <div className="text-white font-medium">Architectural Shingle - {roofOptions[selectedRoofColor].name}</div>
-            </div>
-          </div>
-
-          {/* Controls */}
-          <div className="p-5 space-y-5 flex-1 bg-[#0a0a0a]">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <label className="text-xs font-medium text-gray-400">Shingle Color</label>
-                <span className="text-[10px] text-green-400">In Stock</span>
+          {/* Form Fields */}
+          <div className="p-5 space-y-3 flex-1">
+            {[
+              { label: 'Year', value: '2020' },
+              { label: 'Make', value: 'Toyota' },
+              { label: 'Model', value: 'Camry SE' },
+              { label: 'Mileage', value: '42,350' }
+            ].map((field, i) => (
+              <div key={i} className="flex justify-between items-center p-3.5 rounded-xl bg-[#1a1a1a] border border-white/5">
+                <span className="text-xs text-gray-500">{field.label}</span>
+                <span className="text-sm font-semibold text-white">{field.value}</span>
               </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {roofOptions.map((c, i) => (
-                  <div key={i} onClick={() => setSelectedRoofColor(i)} className="flex flex-col items-center gap-1.5 min-w-[60px] cursor-pointer group">
-                    <div
-                      className={`w-14 h-14 rounded-xl border-2 shadow-lg transition-all overflow-hidden ${selectedRoofColor === i ? 'border-green-500 scale-110' : 'border-white/10 group-hover:border-white/30'}`}
-                      style={{
-                        backgroundImage: `url(${c.swatch})`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center'
-                      }}
-                    />
-                    <span className={`text-[10px] ${selectedRoofColor === i ? 'text-white font-medium' : 'text-gray-500'}`}>{c.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
 
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-4">
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-sm font-medium text-white">Material Options</span>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex justify-between items-center p-3 rounded-lg bg-[#0a0a0a] border border-white/5 cursor-pointer hover:border-white/20 transition-colors">
-                  <div>
-                    <div className="text-xs text-gray-400 mb-0.5">Shingle Type</div>
-                    <div className="text-sm font-medium text-white">Architectural Premium</div>
-                  </div>
-                  <div className="w-5 h-5 rounded-full bg-blue-500/10 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-blue-400" />
-                  </div>
+            {/* Trade Value Result */}
+            <div className="p-4 rounded-xl bg-[#00aaff]/5 border border-[#00aaff]/20 mt-2">
+              <div className="flex justify-between items-start mb-3">
+                <div>
+                  <div className="text-[10px] text-gray-500 mb-0.5">Estimated Trade</div>
+                  <div className="text-xs text-gray-400">Value</div>
                 </div>
+                <div className="text-2xl font-bold text-[#00d4ff]">$19,450</div>
+              </div>
+              <div className="flex gap-3 text-[10px] text-gray-500 mb-3">
+                <span>Black Book: $18.9k</span>
+                <span>MMR: $19.8k</span>
+                <span>KBB: $19.6k</span>
+              </div>
+              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-full w-[78%] bg-gradient-to-r from-[#00aaff] to-[#00d4ff] rounded-full" />
               </div>
             </div>
 
-            <button className="w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold text-sm shadow-lg shadow-green-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
-              <PenTool className="w-4 h-4" />
-              Save Design to Profile
+            <button className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00aaff] to-[#00d4ff] text-black font-bold text-sm shadow-lg shadow-[#00aaff]/20 transition-all active:scale-95 flex items-center justify-center gap-2 mt-2">
+              <Calendar className="w-4 h-4" />
+              Schedule Appraisal Visit
             </button>
           </div>
         </div>
       )
     },
     internal: {
-      title: "Internal Team Tools",
-      desc: "Streamline operations with custom apps for crew management, dispatch, and inventory.",
-      color: "from-blue-400 to-indigo-600",
-      icon: Users,
+      title: "Recon Pipeline",
+      desc: "Track every vehicle through reconditioning — from arrival to front-line ready.",
+      color: "from-[#f59e0b] to-[#fb923c]",
+      icon: Wrench,
       screen: (
         <div className="h-full flex flex-col bg-[#0a0a0a]">
-          {/* Map Header */}
-          <div className="relative h-1/2 bg-gray-900 overflow-hidden">
-            <img
-              src="https://image2url.com/r2/default/images/1772638571855-881799b6-ed95-4656-ab9d-4490e599d19f.blob"
-              alt="Chicago Area Map"
-              className="absolute inset-0 w-full h-full object-cover opacity-60"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]" />
-
-            {/* Map Markers */}
-            {[
-              { x: '25%', y: '45%', color: 'bg-blue-500', label: 'Naperville' },
-              { x: '45%', y: '65%', color: 'bg-green-500', label: 'Orland Park' },
-              { x: '55%', y: '35%', color: 'bg-orange-500', label: 'Chicago' }
-            ].map((m, i) => (
-              <div key={i} className="absolute transform -translate-x-1/2 -translate-y-1/2" style={{ left: m.x, top: m.y }}>
-                <div className={`w-3 h-3 ${m.color} rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)] animate-pulse`} />
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-black/80 text-[8px] text-white px-1.5 py-0.5 rounded border border-white/10 whitespace-nowrap">
-                  {m.label}
-                </div>
-              </div>
-            ))}
-
-            {/* Floating Search */}
-            <div className="absolute top-4 left-4 right-4">
-              <div className="bg-[#1a1a1a]/90 backdrop-blur-md border border-white/10 rounded-xl p-2 flex items-center gap-2 shadow-xl">
-                <Search className="w-4 h-4 text-gray-400 ml-1" />
-                <input type="text" placeholder="Search crews or jobs..." className="bg-transparent text-xs text-white placeholder-gray-500 outline-none flex-1" />
-                <div className="w-6 h-6 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <Map className="w-3 h-3 text-blue-400" />
-                </div>
-              </div>
+          {/* Header */}
+          <div className="p-4 border-b border-white/5 flex justify-between items-center bg-[#0a0a0a]/80 backdrop-blur-md sticky top-0 z-20">
+            <div className="font-bold text-white text-sm">Recon Tracker</div>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] bg-[#f59e0b]/10 text-[#f59e0b] px-2 py-1 rounded-full border border-[#f59e0b]/20 font-medium">12 Active</span>
             </div>
           </div>
 
-          {/* Dispatch List */}
-          <div className="flex-1 bg-[#0a0a0a] rounded-t-2xl -mt-4 relative z-10 border-t border-white/10 p-4 flex flex-col">
-            <div className="flex justify-between items-center mb-4">
-              <h4 className="font-bold text-white text-sm">Active Dispatches</h4>
-              <span className="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-1 rounded-full border border-blue-500/20">3 Active</span>
-            </div>
-
-            <div className="space-y-3 overflow-y-auto flex-1 pr-1 custom-scrollbar">
-              {[
-                { id: '#2049', type: 'Install', loc: '124 Maple Ave, Naperville', status: 'En Route', time: '12m', crew: 'Crew A', color: 'text-blue-400 bg-blue-500/10' },
-                { id: '#2050', type: 'Repair', loc: '880 Oak St, Orland Park', status: 'On Site', time: '2h', crew: 'Crew B', color: 'text-green-400 bg-green-500/10' },
-                { id: '#2051', type: 'Quote', loc: '45 Pine Ln, Chicago', status: 'Pending', time: '4:00 PM', crew: 'Crew C', color: 'text-orange-400 bg-orange-500/10' },
-              ].map((job, i) => (
-                <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group cursor-pointer">
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="flex items-center gap-2">
-                      <div className={`w-8 h-8 rounded-lg ${job.color} flex items-center justify-center`}>
-                        <Truck className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-white">{job.type} {job.id}</div>
-                        <div className="text-[10px] text-gray-500">{job.loc}</div>
-                      </div>
-                    </div>
-                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${job.color}`}>{job.status}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] text-gray-500 pl-10">
-                    <span className="flex items-center gap-1"><Users className="w-3 h-3" /> {job.crew}</span>
-                    <span className="flex items-center gap-1"><Activity className="w-3 h-3" /> {job.time}</span>
-                  </div>
+          {/* Pipeline Columns Header */}
+          <div className="flex gap-1 px-4 pt-4 pb-2">
+            {[
+              { label: 'Intake', count: 3, color: '#00aaff' },
+              { label: 'In Progress', count: 5, color: '#f59e0b' },
+              { label: 'QC', count: 2, color: '#a855f7' },
+              { label: 'Done', count: 2, color: '#22c55e' }
+            ].map((col, i) => (
+              <div key={i} className="flex-1 text-center">
+                <div className="text-[9px] text-gray-500 mb-1">{col.label}</div>
+                <div className="h-1 rounded-full" style={{ backgroundColor: col.color + '20' }}>
+                  <div className="h-full rounded-full" style={{ backgroundColor: col.color, width: `${(col.count / 5) * 100}%` }} />
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Vehicle Cards */}
+          <div className="flex-1 overflow-y-auto px-4 pb-4 space-y-2.5 custom-scrollbar">
+            {[
+              { stock: '#T4821', vehicle: '2022 BMW X3', stage: 'Body Shop', time: '2d 4h', tech: 'Mike R.', color: 'text-[#f59e0b] bg-[#f59e0b]/10' },
+              { stock: '#T4819', vehicle: '2021 Honda Accord', stage: 'Detail', time: '6h', tech: 'Sarah L.', color: 'text-[#00aaff] bg-[#00aaff]/10' },
+              { stock: '#T4823', vehicle: '2023 Ford F-150', stage: 'Mechanical', time: '1d 2h', tech: 'James K.', color: 'text-[#f59e0b] bg-[#f59e0b]/10' },
+              { stock: '#T4817', vehicle: '2020 Toyota RAV4', stage: 'QC Review', time: '45m', tech: 'Lisa M.', color: 'text-[#a855f7] bg-[#a855f7]/10' },
+              { stock: '#T4825', vehicle: '2022 Chevy Tahoe', stage: 'Photos', time: '1h', tech: 'David P.', color: 'text-[#22c55e] bg-[#22c55e]/10' },
+            ].map((item, i) => (
+              <div key={i} className="p-3 rounded-xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors cursor-pointer">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <div className="text-xs font-bold text-white">{item.vehicle}</div>
+                    <div className="text-[10px] text-gray-500">{item.stock}</div>
+                  </div>
+                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${item.color}`}>{item.stage}</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] text-gray-500">
+                  <span className="flex items-center gap-1"><Users className="w-3 h-3" /> {item.tech}</span>
+                  <span className="flex items-center gap-1"><Activity className="w-3 h-3" /> {item.time}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )
     },
     dashboard: {
-      title: "Business Dashboards",
-      desc: "Real-time analytics and CRM in your pocket. Monitor performance from anywhere.",
-      color: "from-purple-400 to-pink-600",
+      title: "Dealer Dashboard",
+      desc: "Real-time dealership analytics and KPIs in your pocket. Monitor performance from anywhere.",
+      color: "from-[#a855f7] to-[#c084fc]",
       icon: LayoutDashboard,
       screen: (
         <div className="h-full flex flex-col bg-[#0f1014] text-white font-sans overflow-hidden relative">
@@ -1804,7 +1744,7 @@ const MobileAppSection = () => {
   };
 
   return (
-    <section className="relative z-30 bg-[#050505] py-24 px-8 overflow-hidden">
+    <section className="relative z-30 bg-[#080c14] py-24 px-8 overflow-hidden">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
         {/* Left Visualization - Interactive Phone */}
@@ -1850,21 +1790,21 @@ const MobileAppSection = () => {
           transition={{ duration: 0.6 }}
           className="relative z-10 order-1 lg:order-2"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-sm text-purple-400 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00aaff]/10 border border-[#00aaff]/20 text-sm text-[#00d4ff] mb-6">
             <Smartphone className="w-4 h-4" />
             <span>Web & Mobile Solutions</span>
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6 leading-tight">
             Custom apps for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-red-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c8cdd6] via-white to-[#9aa0ab]">
               growth & management.
             </span>
           </h2>
 
-          <p className="text-gray-400 text-lg mb-8 leading-relaxed">
-            Whether you need a customer-facing lead magnet to let clients design their own projects,
-            or an internal tool to manage your crews and inventory, we build native-quality
+          <p className="text-gray-400 text-lg mb-8 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif", textTransform: 'none', letterSpacing: 'normal' }}>
+            Whether you need a customer-facing trade-in tool to drive showroom visits,
+            or an internal platform to manage inventory and recon, we build native-quality
             applications that run on any device.
           </p>
 
@@ -1891,7 +1831,7 @@ const MobileAppSection = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="p-6 rounded-2xl bg-[#0c0c0c] border border-white/10"
+                className="p-6 rounded-2xl bg-[#0d1117] border border-white/5"
               >
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${modes[activeMode].color} flex items-center justify-center mb-4`}>
                   {React.createElement(modes[activeMode].icon, { className: "w-6 h-6 text-white" })}
@@ -4651,6 +4591,9 @@ export default function App() {
 
       {/* Two Tracks: Full Platform vs One-Off */}
       <TwoTracksSection />
+
+      {/* Custom Apps / Mobile Section */}
+      <MobileAppSection />
 
       {/* AI Partner CEO Section */}
       <AIPartnerCEOSection />
