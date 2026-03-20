@@ -8,20 +8,21 @@ description: MANDATORY for code logic. Use when implementing any feature or bugf
 **Overview:** Write the test first. Watch it fail. Write minimal code to pass.
 **Core Principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
 
-## 🚦 When to Use (FlipIQ Hybrid Rules)
+## 🚦 When to Use
 
-### ✅ MANDATORY TDD (The "Code First" World)
-* **React Logic:** `calculateProfit.ts`, `vinDecoder.ts`, complex hooks.
-    * *Why:* Logic must be verified via `npm test` before building UI.
-* **Supabase Edge Functions:** TypeScript backends and complex DB calculations.
-* **Python Scripts:** Scrapers, Data Analysis tools, AI agents.
+### ✅ MANDATORY TDD
+* **Business Logic:** Any pure function, calculation, transformation, or algorithm (e.g., pricing logic, data parsing, validation rules).
+    * *Why:* Logic must be verified before building anything on top of it.
+* **Backend Functions / API Handlers:** Server-side logic, edge functions, and complex database operations.
+* **Scripts:** Data processing, scrapers, automation scripts, AI agent logic.
 * **Bug Fixes:** Always write a failing test that reproduces the bug before fixing it.
 
-### ❌ NO TDD REQUIRED (The "Low Code" World)
-* **n8n Workflows:** Test via "Execute Workflow" and JSON verification.
-* **Database Schema:** (SQL migrations are verified by running them).
-* **Visual Styling:** (CSS/Tailwind tweaks are verified via `localhost`).
-* **Simple UI Components:** (Static buttons, headers, wrappers).
+### ❌ NO TDD REQUIRED
+* **Visual Styling:** CSS, design tokens, and layout tweaks verified via `localhost`.
+* **Simple UI Components:** Static wrappers, headers, or presentational-only components with no logic.
+* **Database Migrations:** Verified by running the migration and inspecting the result.
+* **Configuration Files:** Environment variables, build configs, and tooling setup.
+
 
 ---
 
