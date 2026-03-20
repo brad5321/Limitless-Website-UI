@@ -1,0 +1,5 @@
+﻿015d708 feat(site): capture current main workspace baseline
+2309c24 feat(ui): complete Limitless website UI overhaul ΓÇö current working state
+f662ab2 feat(project): consolidate docs, brand, and agent config into repo
+4db3e46 feat: Implement Limitless AI Agency hero section
+4f36304 Initial commit

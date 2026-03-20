@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd //c robocopy \"C:\\\\Users\\\\bradm\\\\.gemini\\\\antigravity\\\\skills\\\\session-priming\" \"C:\\\\Users\\\\bradm\\\\Limitless Tech\\\\Limitless-Website-UI\\\\.agent\\\\skills\\\\session-priming\" /E /NFL /NDL /NJH /NJS)"
+    ]
+  }
+}

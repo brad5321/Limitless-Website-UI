@@ -32,11 +32,9 @@ If found, read it and identify the current phase and any incomplete sections.
 If not found, note it — suggest creating one with the `create-prd` skill before starting new work.
 
 ### Step 4: Read Git History as Long-Term Memory
-Check if this is a git repository. If it is, run:
-1. `git fetch origin` (to sync with remote history)
-2. `git log --oneline -20`
+Check if this is a git repository (`git log --oneline -20`).
 
-Read these commits to understand:
+Read the last 20 commits to understand:
 - What has recently been built
 - What patterns and conventions are being used
 - What phase of work the project is in
