@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react';
 import { Code2, Cpu, Globe, Sparkles, ChevronRight, Zap, Shield, Database, LayoutTemplate, Bot, MessageSquare, GitBranch, Share2, CheckCircle2, Smartphone, Layers, Users, Calendar, Map, BarChart3, CheckSquare, Ruler, ArrowRight, Play, Pause, CreditCard, TrendingUp, DollarSign, Package, Truck, Activity, Box, MousePointer2, Plus, MoreHorizontal, Rocket, Search, PenTool, Server, Quote, MessageCircle, BrainCircuit, CalendarCheck, ArrowDown, Check, Sun, Home, Fan, Shovel, Loader2, Magnet, LayoutDashboard, ArrowUpRight, Bell, Menu, SlidersHorizontal, ArrowUp, MoreVertical, LayoutGrid, ShoppingBag, MessageSquareText, Satellite, RotateCcw, Undo2, Pencil, Tag, Phone, PhoneIncoming, PhoneOutgoing, UserCheck, Timer, Brain, Volume2, Star, Heart, RefreshCw, Car, Wrench } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { AIAgentSection } from './components/AIAgentSection';
@@ -43,8 +43,11 @@ const HyperspaceStarfield = () => {
       const currentScroll = window.scrollY || document.documentElement.scrollTop;
       const currentVh = window.innerHeight;
 
-      // Don't interfere during any transition
-      if (isTransitioningRef.current || isSecondTransitioningRef.current) return;
+      // Don't interfere during any transition, but completely stop native scrolling so the jump is flawless
+      if (isTransitioningRef.current || isSecondTransitioningRef.current) {
+        e.preventDefault();
+        return;
+      }
 
       // First hyperdrive: hero section
       if (currentScroll <= 5 && !hasLaunchedRef.current) {
@@ -111,7 +114,10 @@ const HyperspaceStarfield = () => {
             }, 500);
           }
 
-          window.scrollTo({ top: narrativeEnd + currentVh * 0.3, behavior: 'smooth' });
+          // Land perfectly at the exact pixel of the section boundary via DOM query, ignoring dynamic vh shifts
+          const targetEl = document.getElementById('neural-hub-section');
+          const finalTop = targetEl ? targetEl.offsetTop : narrativeEnd;
+          window.scrollTo({ top: finalTop, behavior: 'smooth' });
           const decayInterval = setInterval(() => {
             secondChargeRef.current = Math.max(0, secondChargeRef.current - 0.08);
             secondChargeVelocityRef.current = Math.max(0, secondChargeVelocityRef.current * 0.85);
@@ -3959,7 +3965,11 @@ const NarrativeStatement: React.FC<{
   text: string; index: number; total: number; scrollYProgress: ReturnType<typeof useScroll>['scrollYProgress'];
   highlight?: string; highlightSize?: string;
 }> = ({ text, index, total, scrollYProgress, highlight, highlightSize }) => {
-  const seg = 1 / total;
+  // Add 'hang time' to the end of the scroll array so the final statement 
+  // rests fully completely resolved before the section unsticks.
+  const hangTimeSegments = 0.8; 
+  const seg = 1 / (total + hangTimeSegments);
+  
   const previewStart = index === 0 ? 0 : (index * seg) - seg * 0.2;
   const focusStart = index * seg + seg * 0.15;
   const focusEnd = index * seg + seg * 0.7;
@@ -4009,14 +4019,17 @@ const NarrativeStatement: React.FC<{
   );
 
   // Punchline delayed reveal (scroll-driven) — used when highlight prop is set
-  const punchlineRevealStart = index === 0 ? 0 : focusStart;
-  const punchlineRevealEnd = punchlineRevealStart + seg * 0.15;
+  // Added a specific delay so the user reads the first sentence before the punchline scrolls in
+  const punchlineDelay = seg * 0.2; 
+  const punchlineRevealStart = index === 0 ? punchlineDelay * 0.5 : focusStart + punchlineDelay;
+  const punchlineRevealEnd = punchlineRevealStart + seg * 0.25;
   const punchlineOpacity = useTransform(scrollYProgress, [punchlineRevealStart, punchlineRevealEnd], [0, 1]);
   const punchlineScale = useTransform(scrollYProgress, [punchlineRevealStart, punchlineRevealEnd], [0.85, 1]);
+  const punchlineY = useTransform(scrollYProgress, [punchlineRevealStart, punchlineRevealEnd], [50, 0]);
 
   return (
     <motion.p
-      className="absolute text-2xl md:text-5xl font-bold text-center max-w-4xl px-8 leading-tight will-change-transform"
+      className="absolute text-2xl md:text-5xl font-bold text-center max-w-4xl px-8 leading-tight will-change-transform pointer-events-none"
       style={{ y, opacity, scale, translateZ: 0 }}
     >
       {highlight && text.includes(highlight) ? (
@@ -4025,13 +4038,9 @@ const NarrativeStatement: React.FC<{
           <br />
           <motion.span
             className="inline-block mt-2 relative"
-            style={{ opacity: punchlineOpacity, scale: punchlineScale }}
+            style={{ opacity: punchlineOpacity, scale: punchlineScale, y: punchlineY }}
           >
-            <span
-              className={`absolute inset-0 ${highlightSize || 'text-3xl md:text-[2.8rem]'} font-extrabold text-[#e07a30] blur-[8px] opacity-60`}
-              aria-hidden="true"
-            >{highlight}</span>
-            <span className={`relative ${highlightSize || 'text-3xl md:text-[2.8rem]'} font-extrabold text-transparent bg-clip-text`} style={{ backgroundImage: 'linear-gradient(to right, #e07a30, #f0c27a 30%, #ffffff 55%, #b8c6ff 80%, #818cf8)' }}>
+            <span className={`relative ${highlightSize || 'text-3xl md:text-[2.8rem]'} font-extrabold text-transparent bg-clip-text`} style={{ backgroundImage: 'linear-gradient(to right, #e07a30, #f0c27a 30%, #ffffff 55%, #b8c6ff 80%, #818cf8)', filter: 'drop-shadow(0 0 12px rgba(224,122,48,0.5))' }}>
               {highlight}
             </span>
           </motion.span>
@@ -4046,6 +4055,7 @@ const NarrativeStatement: React.FC<{
 const ProblemNarrativeSection = () => {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   const statements = [
     "No one in the dealership tech industry wants to say this. So we will.",
@@ -4065,7 +4075,7 @@ const ProblemNarrativeSection = () => {
             text={text}
             index={i}
             total={statements.length}
-            scrollYProgress={scrollYProgress}
+            scrollYProgress={smoothProgress}
             highlight={i === 0 ? "So we will." : i === 1 ? "That's leverage." : i === 2 ? "That's tax on growth." : i === 3 ? "No innovation. No edge." : i === 4 ? "On their own terms." : i === 5 ? "Your data. Your platform. Your rules." : undefined}
             highlightSize={i === 0 ? "text-4xl md:text-[5rem]" : i === 1 ? "text-4xl md:text-[4.5rem]" : i === 2 ? "text-3xl md:text-[3.8rem]" : i === 3 ? "text-3xl md:text-[3.5rem]" : i === 4 ? "text-3xl md:text-[3.8rem]" : undefined}
           />

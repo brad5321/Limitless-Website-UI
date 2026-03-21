@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { Play, Atom, RefreshCw, BrainCircuit, Layers, Sparkles } from 'lucide-react';
 import {
   dataSources, toolOutputs,
@@ -18,10 +18,12 @@ const NeuralHubSection: React.FC = () => {
     target: sectionRef,
     offset: ['start end', 'start center'],
   });
-  const rotateX = useTransform(scrollYProgress, [0, 0.25], [6, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.25], [0.5, 1]);
-  const scaleVal = useTransform(scrollYProgress, [0, 0.25], [0.85, 1]);
-  const yTransform = useTransform(scrollYProgress, [0, 0.25], [80, 0]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  
+  const rotateX = useTransform(smoothProgress, [0, 0.25], [6, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.25], [0.5, 1]);
+  const scaleVal = useTransform(smoothProgress, [0, 0.25], [0.85, 1]);
+  const yTransform = useTransform(smoothProgress, [0, 0.25], [80, 0]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -32,17 +34,11 @@ const NeuralHubSection: React.FC = () => {
 
   return (
     <section
+      id="neural-hub-section"
       ref={sectionRef}
-      className="relative z-30 pt-0 pb-64 px-8 overflow-hidden"
+      className="relative z-30 pt-20 pb-64 px-8 overflow-hidden"
       style={{ perspective: '1000px', background: '#f0f0f3' }}
     >
-      {/* Rounded section divider */}
-      <div className="absolute top-0 left-0 right-0 h-[120px] bg-[#0a0a0f] z-0" />
-      <div className="relative z-10 -mt-0">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="w-full h-[120px] block" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,0 L1440,0 L1440,40 Q1200,120 720,120 Q240,120 0,40 Z" fill="#0a0a0f" />
-        </svg>
-      </div>
 
       {/* SVG Defs for gradients */}
       <svg width="0" height="0" className="absolute">
@@ -61,24 +57,24 @@ const NeuralHubSection: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-[500px]" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.08), transparent)' }} />
       </div>
 
-      {/* Colored flare glow orbs — boosted */}
-      <div className="absolute pointer-events-none" style={{ top: '60px', left: '50%', transform: 'translateX(-50%)', width: '800px', height: '500px' }}>
-        <div className="w-full h-full rounded-full blur-[130px]" style={{ background: 'radial-gradient(ellipse at center, rgba(224,122,48,0.14), rgba(240,194,122,0.06) 40%, transparent 70%)' }} />
+      {/* Colored flare glow orbs — replaced blurs with pure radial gradients for performance */}
+      <div className="absolute pointer-events-none" style={{ top: '60px', left: '50%', transform: 'translateX(-50%)', width: '1000px', height: '600px' }}>
+        <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(ellipse at center, rgba(224,122,48,0.14), rgba(240,194,122,0.06) 40%, transparent 70%)' }} />
       </div>
-      <div className="absolute pointer-events-none" style={{ top: '80px', left: '10%', width: '500px', height: '400px' }}>
-        <div className="w-full h-full rounded-full blur-[110px]" style={{ background: 'radial-gradient(ellipse at center, rgba(0,170,255,0.1), transparent 70%)' }} />
+      <div className="absolute pointer-events-none" style={{ top: '80px', left: '10%', width: '700px', height: '500px' }}>
+        <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(ellipse at center, rgba(0,170,255,0.1), transparent 70%)' }} />
       </div>
-      <div className="absolute pointer-events-none" style={{ top: '80px', right: '10%', width: '500px', height: '400px' }}>
-        <div className="w-full h-full rounded-full blur-[110px]" style={{ background: 'radial-gradient(ellipse at center, rgba(129,140,248,0.1), transparent 70%)' }} />
+      <div className="absolute pointer-events-none" style={{ top: '80px', right: '10%', width: '700px', height: '500px' }}>
+        <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(ellipse at center, rgba(129,140,248,0.1), transparent 70%)' }} />
       </div>
 
       {/* Deep shadow pool behind dashboard */}
-      <div className="absolute pointer-events-none" style={{ top: '45%', left: '50%', transform: 'translate(-50%, -50%)', width: '1000px', height: '800px' }}>
-        <div className="w-full h-full rounded-full blur-[160px]" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.12), rgba(0,0,0,0.04) 50%, transparent 70%)' }} />
+      <div className="absolute pointer-events-none" style={{ top: '45%', left: '50%', transform: 'translate(-50%, -50%)', width: '1200px', height: '1000px' }}>
+        <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.12), rgba(0,0,0,0.04) 50%, transparent 70%)' }} />
       </div>
       {/* Secondary shadow underneath the visualization for depth */}
-      <div className="absolute pointer-events-none" style={{ top: '65%', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '300px' }}>
-        <div className="w-full h-full rounded-full blur-[100px]" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.1), transparent 65%)' }} />
+      <div className="absolute pointer-events-none" style={{ top: '65%', left: '50%', transform: 'translateX(-50%)', width: '900px', height: '400px' }}>
+        <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.1), transparent 65%)' }} />
       </div>
 
       <div className="max-w-7xl mx-auto relative pt-16">
@@ -284,15 +280,8 @@ const NeuralHubSection: React.FC = () => {
                       background:
                         'linear-gradient(#0a0a0f, #0a0a0f) padding-box, linear-gradient(to right, #e88c45, #d4956a, #818cf8) border-box',
                       border: '2px solid transparent',
+                      boxShadow: '0 0 25px rgba(232,140,69,0.4)',
                     }}
-                    animate={{
-                      boxShadow: [
-                        '0 0 15px rgba(155,176,255,0.3), 0 0 15px rgba(232,140,69,0.3)',
-                        '0 0 35px rgba(155,176,255,0.6), 0 0 35px rgba(232,140,69,0.6)',
-                        '0 0 15px rgba(155,176,255,0.3), 0 0 15px rgba(232,140,69,0.3)',
-                      ],
-                    }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                   >
                     <motion.div
                       animate={{ scale: [1, 1.1, 1] }}

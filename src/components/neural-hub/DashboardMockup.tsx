@@ -13,14 +13,9 @@ const DashboardMockup: React.FC = () => {
         }}
       />
 
-      {/* Outer Solar Flare Glow (Softened) */}
+      {/* Solar Flare Glow (Optimized to a single layer for performance) */}
       <div
-        className="absolute -inset-10 rounded-[3rem] blur-3xl opacity-35 pointer-events-none"
-        style={{ background: 'linear-gradient(to right, #dc2626, #f97316, #eab308, #22c55e, #2563eb)' }}
-      />
-      {/* Medium Solar Flare Glow */}
-      <div
-        className="absolute -inset-3 rounded-[2rem] blur-xl opacity-45 pointer-events-none"
+        className="absolute -inset-8 rounded-[3rem] blur-2xl opacity-50 pointer-events-none"
         style={{ background: 'linear-gradient(to right, #dc2626, #f97316, #eab308, #22c55e, #2563eb)' }}
       />
       {/* Inner Solar Flare Border */}
@@ -34,7 +29,6 @@ const DashboardMockup: React.FC = () => {
         className="absolute inset-0 rounded-3xl flex overflow-hidden"
         style={{
           backgroundColor: 'rgba(10,5,0,0.97)',
-          backdropFilter: 'blur(48px)',
           boxShadow: '0 30px 60px -15px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05) inset',
         }}
       >
